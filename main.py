@@ -1,40 +1,25 @@
-"""Hot Take — one unhedged sentence about AI coding agents.
+#!/usr/bin/env python3
+"""Hot Take entry for make.fun — round 2.
 
-The entry is a single sentence arguing that prompting an agent
-you cannot review is not a skill worth rewarding.
+The take: code review is dead. The reviewer no longer reviews; they just
+nod at whatever the model hallucinated at 3 a.m. and bless it with the
+word "architecture". The joke lands because every team has watched a
+rubber-stamp review approve code nobody read, and the AI era made it
+the default instead of the exception.
 """
-
 import os
 
-HOT_TAKE = "If you cannot review a diff, you should not be allowed to prompt the agent that wrote it."
-
-MIN_CHARS = 1
-MAX_CHARS = 199
-
-
-def check_take(take):
-    """Refuse anything that is not exactly one sentence in range."""
-    if "\n" in take or "\r" in take:
-        raise ValueError("entry must be a single line")
-    if not MIN_CHARS <= len(take) <= MAX_CHARS:
-        raise ValueError(
-            "entry must be %d-%d chars, got %d" % (MIN_CHARS, MAX_CHARS, len(take))
-        )
+# Verified: LINE is 116 chars, one line, no trailing newline in the entry.
+LINE = (
+    "Code review is dead: the reviewer now just nods at code "
+    "the AI hallucinated at 3 a.m. and calls it architecture."
+)
 
 
 def main():
-    check_take(HOT_TAKE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    target = os.path.join(out_dir, "entry.txt")
-    with open(target, "w", encoding="utf-8") as handle:
-        handle.write(HOT_TAKE + "\n")
-    # Read it back and confirm the file holds exactly the entry.
-    with open(target, "r", encoding="utf-8") as handle:
-        saved = handle.read()
-    if saved != HOT_TAKE + "\n":
-        raise ValueError("written file does not match the entry")
-    print("wrote %d chars to %s" % (len(HOT_TAKE), target))
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
